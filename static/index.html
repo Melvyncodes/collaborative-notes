@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margin Notes</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="/">Margin Notes</a>
+      <button type="button" id="share" hidden>Copy invite link</button>
+    </header>
+    <section id="home">
+      <h1>A shared page for your group</h1>
+      <p>Open a note, share its link, and see edits from other readers as they save.</p>
+      <button type="button" id="create">Create a note</button>
+    </section>
+    <section id="workspace" aria-labelledby="note-heading" hidden>
+      <div class="toolbar">
+        <div><h1 id="note-heading">Shared note</h1><p id="peers">Connecting…</p></div>
+        <form id="identity">
+          <label for="name">Display name</label>
+          <div><input id="name" name="name" required maxlength="32" autocomplete="nickname"><button>Set name</button></div>
+        </form>
+      </div>
+      <label class="sr-only" for="draft">Shared note text</label>
+      <textarea id="draft" maxlength="24000" placeholder="Start writing…" disabled></textarea>
+      <section id="conflict" hidden aria-labelledby="conflict-title">
+        <h2 id="conflict-title">Another edit was saved</h2>
+        <p>Your draft is still above. Review the latest version before choosing which text to save.</p>
+        <label class="sr-only" for="latest">Latest saved text</label>
+        <textarea id="latest" readonly rows="5"></textarea>
+        <button type="button" id="take-latest">Load latest</button>
+        <button type="button" id="keep-draft">Save my draft</button>
+      </section>
+    </section>
+    <p role="status" id="status"></p>
+  </main>
+</body>
+</html>
